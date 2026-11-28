@@ -1,0 +1,22 @@
+{
+  "name": "projeto-api-produtos",
+  "version": "1.0.0",
+  "description": "API com Express e TypeScript",
+  "main": "server.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsx src/server.ts",
+    "dev": "tsx watch src/server.ts"
+  },
+  "keywords": [],
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^5.0.0 || ^6.0.0 || ^7.0.0"
+  }
+}

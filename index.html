@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FazAí</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <span class="badge-tech">Full-Stack TypeScript</span>
+        <button type="button" id="btn-theme-toggle" class="btn-theme-toggle" aria-label="Alternar entre modo claro e escuro">
+          <span class="theme-icon">🌙</span>
+          <span class="theme-text">Modo Escuro</span>
+        </button>
+      </div>
+      <h1>FazAí</h1>
+      <p>Organize suas tarefas, defina suas prioridades e transforme seus objetivos em conquistas.</p>
+    </header>
+
+    <!-- Card de Cadastro -->
+    <section class="card">
+      <h2 class="card-title">Nova Tarefa</h2>
+      <form id="form-cadastro" class="form-tarefa">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="input-titulo">Título da Tarefa</label>
+            <input 
+              type="text" 
+              id="input-titulo" 
+              class="form-input" 
+              placeholder="Digite sua nova tarefa..." 
+              required
+              autocomplete="off"
+            >
+          </div>
+        </div>
+        <div class="form-row" style="align-items: center; justify-content: space-between;">
+          <label class="checkbox-label">
+            <input type="checkbox" id="check-concluida">
+            <span>Marcar imediatamente como concluída</span>
+          </label>
+          <button type="submit" id="btn-cadastrar" class="btn btn-primary">
+            + Cadastrar Tarefa
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Card dos Estados da UI & Lista -->
+    <main class="card">
+      <div class="card-title">
+        <span>Tarefas Cadastradas</span>
+        <div class="stats-bar" style="margin-bottom: 0;">
+          <span class="stat-item">Total: <strong id="total-tarefas">0</strong></span>
+          <span class="stat-item">Concluídas: <strong id="total-concluidas">0</strong></span>
+        </div>
+      </div>
+
+      <!-- ESTADO 1: LOADING -->
+      <div id="estado-loading" class="estado-container">
+        <div class="spinner"></div>
+        <p class="texto-loading">Carregando tarefas do servidor... Aguarde um instante.</p>
+      </div>
+
+      <!-- ESTADO 2: ERRO -->
+      <div id="estado-erro" class="alerta-erro oculto">
+        <div class="alerta-erro-icone">⚠️</div>
+        <h3 class="alerta-erro-titulo">Falha na Comunicação</h3>
+        <p id="msg-erro-texto" class="alerta-erro-msg">
+          Não foi possível conectar ao servidor ou ocorreu uma falha ao obter as tarefas.
+        </p>
+        <button type="button" id="btn-tentar-novamente" class="btn-tentar-novamente">
+          🔄 Tentar novamente
+        </button>
+      </div>
+
+      <!-- ESTADO 3: SUCESSO -->
+      <div id="estado-sucesso" class="oculto">
+        <!-- Lista Vazia -->
+        <div id="aviso-vazio" class="aviso-vazio oculto">
+          <div class="aviso-vazio-icone">📝</div>
+          <p><strong>Nenhuma tarefa encontrada.</strong></p>
+          <p style="font-size: 0.9rem; margin-top: 0.25rem;">Cadastre uma nova tarefa no formulário acima!</p>
+        </div>
+
+        <!-- Lista de Itens -->
+        <ul id="lista-tarefas" class="lista-tarefas"></ul>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de Edição (Desafio Bônus) -->
+  <div id="modal-editar" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Editar Tarefa</h3>
+        <span style="font-size: 0.85rem; color: var(--text-muted);" id="modal-id-label"></span>
+      </div>
+      <form id="form-editar">
+        <input type="hidden" id="edit-id">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label for="edit-titulo">Título da Tarefa</label>
+          <input type="text" id="edit-titulo" class="form-input" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+          <label class="checkbox-label">
+            <input type="checkbox" id="edit-concluida">
+            <span>Tarefa Concluída</span>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btn-cancelar-edicao" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Script Principal compilado a partir de src/script.ts -->
+  <script type="module" src="./js/script.js"></script>
+</body>
+</html>
