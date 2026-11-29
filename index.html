@@ -120,6 +120,26 @@
     </div>
   </div>
 
+  <!-- Modal de Confirmação de Exclusão -->
+  <div id="modal-excluir" class="modal-overlay">
+    <div class="modal-card modal-card-excluir">
+      <div class="modal-header">
+        <h3>Excluir Tarefa</h3>
+        <span style="font-size: 0.85rem; color: var(--text-muted);" id="modal-excluir-id-label"></span>
+      </div>
+      <div class="modal-excluir-corpo">
+        <div class="modal-excluir-icone">🗑️</div>
+        <p class="modal-excluir-msg">Deseja realmente excluir esta tarefa?</p>
+        <p class="modal-excluir-aviso">Essa ação não poderá ser desfeita.</p>
+      </div>
+      <input type="hidden" id="excluir-id">
+      <div class="modal-footer">
+        <button type="button" id="btn-cancelar-exclusao" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="btn-confirmar-exclusao" class="btn btn-danger-solid">🗑️ Excluir</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Script Principal compilado a partir de src/script.ts -->
   <script type="module" src="./js/script.js"></script>
 </body>

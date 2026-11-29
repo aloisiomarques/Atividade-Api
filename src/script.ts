@@ -27,6 +27,13 @@ const editConcluidaInput = document.getElementById('edit-concluida') as HTMLInpu
 const modalIdLabel = document.getElementById('modal-id-label') as HTMLElement | null;
 const btnCancelarEdicao = document.getElementById('btn-cancelar-edicao') as HTMLButtonElement | null;
 
+// Elementos do Modal de Exclusão
+const modalExcluir = document.getElementById('modal-excluir') as HTMLElement | null;
+const excluirIdInput = document.getElementById('excluir-id') as HTMLInputElement | null;
+const modalExcluirIdLabel = document.getElementById('modal-excluir-id-label') as HTMLElement | null;
+const btnCancelarExclusao = document.getElementById('btn-cancelar-exclusao') as HTMLButtonElement | null;
+const btnConfirmarExclusao = document.getElementById('btn-confirmar-exclusao') as HTMLButtonElement | null;
+
 // Alternância de Tema: Modo Claro & Modo Escuro
 const btnThemeToggle = document.getElementById('btn-theme-toggle') as HTMLButtonElement | null;
 const themeIcon = btnThemeToggle ? (btnThemeToggle.querySelector('.theme-icon') as HTMLElement | null) : null;
@@ -176,17 +183,14 @@ listaTarefas?.addEventListener('click', async (e: MouseEvent) => {
   const alvo = e.target as HTMLElement | null;
   if (!alvo) return;
 
-  // Ação de Excluir vinculada ao data-id
+  // Ação de Excluir vinculada ao data-id — abre modal de confirmação
   const btnExcluir = alvo.closest('.btn-excluir') as HTMLElement | null;
   if (btnExcluir) {
     const id = Number(btnExcluir.dataset.id);
-    if (confirm(`Deseja realmente excluir a tarefa #${id}?`)) {
-      try {
-        await deletar(id);
-        await carregarTarefas();
-      } catch (erro: unknown) {
-        alert(erro instanceof Error ? erro.message : 'Erro ao excluir tarefa');
-      }
+    if (modalExcluir && excluirIdInput) {
+      excluirIdInput.value = id.toString();
+      if (modalExcluirIdLabel) modalExcluirIdLabel.textContent = `Registro #${id}`;
+      modalExcluir.classList.add('ativo');
     }
     return;
   }
@@ -253,6 +257,35 @@ btnCancelarEdicao?.addEventListener('click', () => {
 modalEditar?.addEventListener('click', (e: MouseEvent) => {
   if (e.target === modalEditar) {
     modalEditar.classList.remove('ativo');
+  }
+});
+
+/*
+  Modal de Confirmação de Exclusão
+*/
+btnConfirmarExclusao?.addEventListener('click', async () => {
+  if (!excluirIdInput || !modalExcluir) return;
+
+  const id = Number(excluirIdInput.value);
+  btnConfirmarExclusao.disabled = true;
+  try {
+    await deletar(id);
+    modalExcluir.classList.remove('ativo');
+    await carregarTarefas();
+  } catch (erro: unknown) {
+    alert(erro instanceof Error ? erro.message : 'Erro ao excluir tarefa');
+  } finally {
+    btnConfirmarExclusao.disabled = false;
+  }
+});
+
+btnCancelarExclusao?.addEventListener('click', () => {
+  modalExcluir?.classList.remove('ativo');
+});
+
+modalExcluir?.addEventListener('click', (e: MouseEvent) => {
+  if (e.target === modalExcluir) {
+    modalExcluir.classList.remove('ativo');
   }
 });
 

@@ -546,6 +546,47 @@ body {
   background-color: var(--border);
 }
 
+/* Botão de Excluir Sólido (dentro do modal) */
+.btn-danger-solid {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn-danger-solid:hover:not(:disabled) {
+  background-color: var(--danger-hover);
+}
+
+/* Modal de Confirmação de Exclusão */
+.modal-card-excluir {
+  max-width: 420px;
+}
+
+.modal-excluir-corpo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 1rem 0;
+}
+
+.modal-excluir-icone {
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.modal-excluir-msg {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.modal-excluir-aviso {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
 /* Utilitários */
 .oculto {
   display: none !important;
@@ -741,6 +782,11 @@ body {
     width: 100%;
     min-height: 44px;
     font-size: 0.95rem;
+  }
+
+  /* Modal de Exclusão Mobile */
+  .modal-card-excluir {
+    max-width: 100%;
   }
 
   /* Estados de Feedback */
